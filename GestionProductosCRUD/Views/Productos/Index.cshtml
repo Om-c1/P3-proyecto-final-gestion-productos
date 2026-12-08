@@ -25,13 +25,41 @@
     </div>
 }
 
-<form asp-action="Index" method="get" class="row g-2 mb-3">
-    <div class="col-md-8">
-        <input type="text" name="busqueda" value="@ViewBag.Busqueda" class="form-control" placeholder="Buscar por nombre o categoría..." />
+@{
+    var categorias = ViewBag.Categorias as List<string> ?? new List<string>();
+    string categoriaActual = ViewBag.Categoria as string ?? string.Empty;
+    string ordenActual = ViewBag.Orden as string ?? string.Empty;
+}
+
+<form asp-action="Index" method="get" id="formFiltros" class="row g-2 mb-3 align-items-end">
+    <div class="col-md-4">
+        <label for="busqueda" class="form-label small text-muted mb-1">Buscar</label>
+        <input type="text" id="busqueda" name="busqueda" value="@ViewBag.Busqueda" class="form-control" placeholder="Nombre o categoría..." />
     </div>
-    <div class="col-md-4 d-flex gap-2">
-        <button type="submit" class="btn btn-outline-primary">Buscar</button>
-        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    <div class="col-md-3">
+        <label for="filtroCategoria" class="form-label small text-muted mb-1">Categoría</label>
+        <select id="filtroCategoria" name="categoria" class="form-select">
+            <option value="">Todas las categorías</option>
+            @foreach (var cat in categorias)
+            {
+                <option value="@cat" selected="@(categoriaActual == cat)">@cat</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="filtroOrden" class="form-label small text-muted mb-1">Ordenar por</label>
+        <select id="filtroOrden" name="orden" class="form-select">
+            <option value="" selected="@(string.IsNullOrEmpty(ordenActual))">Más recientes</option>
+            <option value="precio_asc" selected="@(ordenActual == "precio_asc")">Precio: menor a mayor</option>
+            <option value="precio_desc" selected="@(ordenActual == "precio_desc")">Precio: mayor a menor</option>
+            <option value="stock_asc" selected="@(ordenActual == "stock_asc")">Stock: menor a mayor</option>
+            <option value="stock_desc" selected="@(ordenActual == "stock_desc")">Stock: mayor a menor</option>
+            <option value="nombre_asc" selected="@(ordenActual == "nombre_asc")">Nombre: A - Z</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex gap-2">
+        <button type="submit" id="btnFiltrar" class="btn btn-outline-primary flex-fill">Buscar</button>
+        <a asp-action="Index" id="btnLimpiar" class="btn btn-outline-secondary">Limpiar</a>
     </div>
 </form>
 

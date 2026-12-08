@@ -15,14 +15,14 @@ namespace GestionProductosCRUD.Controllers
         {
             _repo = repo;
         }
-
-        public async Task<IActionResult> Index(string? busqueda)
+        public async Task<IActionResult> Index(string? busqueda, string? categoria, string? orden)
         {
             ViewBag.Busqueda = busqueda;
-            var productos = string.IsNullOrWhiteSpace(busqueda)
-                ? await _repo.ObtenerTodosAsync()
-                : await _repo.BuscarAsync(busqueda);
+            ViewBag.Categoria = categoria;
+            ViewBag.Orden = orden;
+            ViewBag.Categorias = await _repo.ObtenerCategoriasAsync();
 
+            var productos = await _repo.FiltrarAsync(busqueda, categoria, orden);
             return View(productos);
         }
         
