@@ -29,6 +29,7 @@
     var categorias = ViewBag.Categorias as List<string> ?? new List<string>();
     string categoriaActual = ViewBag.Categoria as string ?? string.Empty;
     string ordenActual = ViewBag.Orden as string ?? string.Empty;
+    bool soloCriticoActual = ViewBag.SoloCritico is bool sc && sc;
 }
 
 <form asp-action="Index" method="get" id="formFiltros" class="row g-2 mb-3 align-items-end">
@@ -61,6 +62,14 @@
         <button type="submit" id="btnFiltrar" class="btn btn-outline-primary flex-fill">Buscar</button>
         <a asp-action="Index" id="btnLimpiar" class="btn btn-outline-secondary">Limpiar</a>
     </div>
+    <div class="col-12 mt-2">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="chkSoloCritico" name="soloCritico" value="true" checked="@soloCriticoActual" />
+            <label class="form-check-label text-danger fw-semibold" for="chkSoloCritico">
+                Solo stock crítico (Agotado o Stock bajo ≤ 5)
+            </label>
+        </div>
+    </div>
 </form>
 
 @if (!Model.Any())
@@ -87,7 +96,21 @@ else
                     <td>@item.Nombre</td>
                     <td><span class="badge bg-secondary">@item.Categoria</span></td>
                     <td>@item.Precio.ToString("N2")</td>
-                    <td>@item.Stock</td>
+                    <td>
+                    <span class="fw-semibold">@item.Stock</span>
+                    @if (item.Stock == 0)
+                    {
+                        <span class="badge bg-danger ms-1 estado-stock">Agotado</span>
+                    }
+                    else if (item.Stock <= 5)
+                    {
+                        <span class="badge bg-warning text-dark ms-1 estado-stock">Stock bajo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success ms-1 estado-stock">Disponible</span>
+                    }
+                </td>
                     <td>@item.FechaRegistro.ToString("dd/MM/yyyy")</td>
                     <td class="text-end">
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Ver detalle</a>

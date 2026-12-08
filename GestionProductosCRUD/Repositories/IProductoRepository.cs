@@ -12,7 +12,7 @@ namespace GestionProductosCRUD.Repositories
         Task<List<Producto>> BuscarAsync(string texto);
         Task<bool> ExisteNombreAsync(string nombre, int? excluirId = null);
         Task<List<string>> ObtenerCategoriasAsync();
-        Task<List<Producto>> FiltrarAsync(string? busqueda, string? categoria, string? orden);
+        Task<List<Producto>> FiltrarAsync(string? busqueda, string? categoria, string? orden, bool soloCritico = false);
     }
     
 }

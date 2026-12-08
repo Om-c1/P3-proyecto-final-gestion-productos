@@ -68,8 +68,8 @@ namespace GestionProductosCRUD.Repositories
                 .OrderBy(c => c)
                 .ToListAsync();
         }
-
-        public async Task<List<Producto>> FiltrarAsync(string? busqueda, string? categoria, string? orden)
+        
+        public async Task<List<Producto>> FiltrarAsync(string? busqueda, string? categoria, string? orden, bool soloCritico = false)
         {
             var query = _context.Productos.AsNoTracking().AsQueryable();
 
@@ -85,6 +85,11 @@ namespace GestionProductosCRUD.Repositories
             {
                 var catLimpia = categoria.Trim();
                 query = query.Where(p => p.Categoria == catLimpia);
+            }
+
+            if (soloCritico)
+            {
+                query = query.Where(p => p.Stock <= 5);
             }
 
             // Se ejecuta primero la consulta y se ordena en memoria para evitar
