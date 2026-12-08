@@ -25,6 +25,24 @@ namespace GestionProductosCRUD.Controllers
 
             return View(productos);
         }
+        
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null || id <= 0)
+            {
+                TempData["Error"] = "Debe indicar un producto válido para ver su detalle.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var producto = await _repo.ObtenerPorIdAsync(id.Value);
+            if (producto == null)
+            {
+                TempData["Error"] = "El producto solicitado no existe.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(producto);
+        }
 
         public IActionResult Create()
         {
