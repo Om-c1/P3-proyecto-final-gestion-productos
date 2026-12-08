@@ -1,0 +1,23 @@
+@model GestionProductosCRUD.Models.Producto
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="card border-danger shadow-sm">
+    <div class="card-header bg-danger text-white">
+        <h4 class="mb-0">Confirmar Eliminación</h4>
+    </div>
+    <div class="card-body">
+        <p>¿Seguro que deseas eliminar el producto <strong>@Model.Nombre</strong>?</p>
+        <ul class="list-group mb-3">
+            <li class="list-group-item"><strong>Categoría:</strong> @Model.Categoria</li>
+            <li class="list-group-item"><strong>Precio:</strong> RD$ @Model.Precio.ToString("N2")</li>
+            <li class="list-group-item"><strong>Stock:</strong> @Model.Stock unidades</li>
+        </ul>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
