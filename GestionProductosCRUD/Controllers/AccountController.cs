@@ -57,11 +57,22 @@ namespace GestionProductosCRUD.Controllers
             return RedirectToAction("Index", "Productos");
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Logout()
+        [HttpGet]
+        public IActionResult Logout()
         {
-            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToAction(nameof(Login));
+        }
+
+        [HttpPost, ActionName("Logout")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> LogoutConfirmed()
+        {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+                TempData["MensajeSalida"] = "Sesión cerrada correctamente.";
+            }
+
             return RedirectToAction(nameof(Login));
         }
     }

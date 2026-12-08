@@ -10,6 +10,13 @@
                 <h4 class="mb-0">Iniciar Sesión</h4>
             </div>
             <div class="card-body p-4">
+                @if (TempData["MensajeSalida"] != null)
+                {
+                    <div id="logoutAlert" class="alert alert-success py-2" role="alert">
+                        @TempData["MensajeSalida"]
+                    </div>
+                }
+                
                 <form asp-action="Login" method="post" novalidate>
                     <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
 

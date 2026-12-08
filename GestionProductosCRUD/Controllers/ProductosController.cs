@@ -6,8 +6,9 @@ using Microsoft.AspNetCore.Authorization;
 namespace GestionProductosCRUD.Controllers
 {
     [Authorize]
-    
-    public class ProductosController : Controller    {
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public class ProductosController : Controller 
+     {
         private readonly IProductoRepository _repo;
 
         public ProductosController(IProductoRepository repo)
