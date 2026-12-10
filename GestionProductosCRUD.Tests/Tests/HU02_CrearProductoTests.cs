@@ -43,14 +43,12 @@ namespace GestionProductosCRUD.Tests.Tests
             var productos = AutenticarYEntrar();
             productos.IrACrear();
 
-            // 1. Campos vacíos
             productos.LlenarFormulario("", "", "", "");
             productos.EnviarFormulario();
             var erroresVacios = productos.ObtenerTodosLosErroresValidacion();
             Assert.That(erroresVacios, Does.Contain("El nombre es obligatorio."));
             Assert.That(erroresVacios, Does.Contain("La categoría es obligatoria."));
 
-            // 2. Precio y stock negativos
             productos.LlenarFormulario("Producto Negativo", "Pruebas", "-10", "-5");
             productos.EnviarFormulario();
             var erroresNegativos = productos.ObtenerTodosLosErroresValidacion();
@@ -58,7 +56,6 @@ namespace GestionProductosCRUD.Tests.Tests
             Assert.That(erroresNegativos, Does.Contain("El precio debe ser mayor que 0."));
             Assert.That(erroresNegativos, Does.Contain("El stock no puede ser negativo."));
 
-            // 3. Nombre duplicado (Laptop Dell Inspiron viene precargada)
             productos.LlenarFormulario("Laptop Dell Inspiron", "Tecnología", "15000", "3");
             productos.EnviarFormulario();
             CapturarEvidencia("ErrorNombreDuplicado");
@@ -72,7 +69,6 @@ namespace GestionProductosCRUD.Tests.Tests
             var productos = AutenticarYEntrar();
             productos.IrACrear();
 
-            // Bordes inválidos
             productos.LlenarFormulario(new string('A', 101), new string('B', 51), "0", "100001");
             productos.EnviarFormulario();
             CapturarEvidencia("LimitesInvalidosCrear");
@@ -81,7 +77,6 @@ namespace GestionProductosCRUD.Tests.Tests
             Assert.That(errores, Does.Contain("Máximo 50 caracteres."));
             Assert.That(Driver.Url, Does.Contain("/Productos/Create"));
 
-            // Bordes válidos exactos
             var nombre100 = "L" + new string('x', 95) + DateTime.Now.ToString("mmss");
             var categoria50 = new string('C', 50);
 

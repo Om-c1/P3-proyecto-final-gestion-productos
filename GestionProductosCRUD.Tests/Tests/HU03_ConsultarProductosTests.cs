@@ -51,15 +51,12 @@ namespace GestionProductosCRUD.Tests.Tests
         {
             var productos = AutenticarYEntrar();
 
-            // 1 carácter
             productos.Buscar("a");
             Assert.That(Driver.PageSource, Does.Not.Contain("An unhandled exception"));
 
-            // Solo espacios: debe mostrar el catálogo completo
             productos.Buscar("     ");
             Assert.That(productos.ContarFilasTabla(), Is.GreaterThanOrEqualTo(1));
 
-            // 100 caracteres con símbolos especiales
             var cadenaEspecial = string.Concat(Enumerable.Repeat("@#$%&*!?", 12)) + "1234";
             productos.Buscar(cadenaEspecial);
             CapturarEvidencia("BusquedaCaracteresEspeciales");

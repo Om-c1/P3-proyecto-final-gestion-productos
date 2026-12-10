@@ -66,7 +66,6 @@ namespace GestionProductosCRUD.Tests.Tests
             }
             finally
             {
-                // Restaura los 3 productos base para que futuras ejecuciones funcionen sin limpiar la Base de datos
                 productos.CrearProducto("Laptop Dell Inspiron", "Tecnología", "45000", "10");
                 productos.CrearProducto("Mouse Inalámbrico Logitech", "Accesorios", "1500", "35");
                 productos.CrearProducto("Monitor Samsung 24 pulgadas", "Tecnología", "12500", "8");

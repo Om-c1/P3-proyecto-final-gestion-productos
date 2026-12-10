@@ -51,14 +51,12 @@ namespace GestionProductosCRUD.Tests.Tests
             var productos = AutenticarYEntrar();
             productos.AbrirEditarPorNombre("Mouse Inalámbrico Logitech");
 
-            // Vacío y negativos
             productos.LlenarFormulario("", "Accesorios", "-50", "-2");
             productos.EnviarFormulario();
             var errores = productos.ObtenerTodosLosErroresValidacion();
             Assert.That(errores, Does.Contain("El nombre es obligatorio."));
             Assert.That(errores, Does.Contain("El precio debe ser mayor que 0."));
 
-            // Nombre duplicado de otro producto existente
             productos.LlenarFormulario("Laptop Dell Inspiron", "Accesorios", "1200", "20");
             productos.EnviarFormulario();
             CapturarEvidencia("ErrorEditarDuplicado");
@@ -78,13 +76,11 @@ namespace GestionProductosCRUD.Tests.Tests
                 productos.CrearProducto(nombreTemp, "Video", "3000", "8");
                 productos.AbrirEditarPorNombre(nombreTemp);
 
-                // Fuera de límite superior
                 productos.LlenarFormulario(new string('M', 101), new string('N', 51), "0", "100001");
                 productos.EnviarFormulario();
                 CapturarEvidencia("LimitesInvalidosEditar");
                 Assert.That(Driver.Url, Does.Contain("/Productos/Edit"));
 
-                // Límites máximos válidos
                 productos.LlenarFormulario(nombre100, new string('V', 50), "999999.99", "100000");
                 productos.EnviarFormulario();
                 CapturarEvidencia("LimitesValidosEditar");

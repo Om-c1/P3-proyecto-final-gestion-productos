@@ -92,8 +92,7 @@ namespace GestionProductosCRUD.Repositories
                 query = query.Where(p => p.Stock <= 5);
             }
 
-            // Se ejecuta primero la consulta y se ordena en memoria para evitar
-            // la limitación de SQLite al ordenar columnas de tipo decimal.
+  
             var lista = await query.ToListAsync();
 
             return orden switch

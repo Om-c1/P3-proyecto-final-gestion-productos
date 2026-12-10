@@ -46,13 +46,11 @@ namespace GestionProductosCRUD.Tests.Tests
             var login = new LoginPage(Driver, BaseUrl);
             login.IrALogin();
 
-            // Límite inferior: campos vacíos
             login.IniciarSesion("", "");
             CapturarEvidencia("LoginCamposVacios");
             Assert.That(login.ObtenerErrorUsuario(), Does.Contain("obligatorio"));
             Assert.That(login.ObtenerErrorContrasena(), Does.Contain("obligatoria"));
 
-            // Límite fuera de rango: usuario de 2 caracteres y contraseña de 51 caracteres
             login.IniciarSesion("ab", new string('x', 51));
             CapturarEvidencia("LoginFueraDeLongitud");
             Assert.That(login.ObtenerErrorUsuario(), Does.Contain("entre 3 y 50"));

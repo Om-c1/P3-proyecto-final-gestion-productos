@@ -48,13 +48,13 @@ namespace GestionProductosCRUD.Tests.Utils
 
                     var reportPath = Path.Combine(ReportsFolder, "reporte.html");
                     var spark = new ExtentSparkReporter(reportPath);
-                    spark.Config.DocumentTitle = "Reporte de Pruebas Automatizadas - Selenium";
-                    spark.Config.ReportName = "Tarea 4: GestionProductosCRUD (Login + CRUD)";
+                    spark.Config.DocumentTitle = "Reporte de Pruebas Automatizadas - Selenium - GestionProductos Pro";
+                    spark.Config.ReportName = "Proyecto Final - GestionProductos Pro (Release 1)";
                     spark.Config.Theme = Theme.Dark;
 
                     _extent = new ExtentReports();
                     _extent.AttachReporter(spark);
-                    _extent.AddSystemInfo("Aplicación", "GestionProductosCRUD (ASP.NET Core MVC)");
+                    _extent.AddSystemInfo("Aplicación", "GestionProductos Pro (ASP.NET Core MVC)");
                     _extent.AddSystemInfo("Navegador", "Microsoft Edge / Google Chrome");
                     _extent.AddSystemInfo("Framework", "Selenium WebDriver 4 + NUnit");
                 }
