@@ -37,7 +37,7 @@ namespace GestionProductosCRUD.Tests.Tests
         public void HU03_PruebaNegativa_BusquedaSinCoincidencias()
         {
             var productos = AutenticarYEntrar();
-            productos.Buscar("ProductoInexistenteXYZ999");
+            productos.Buscar("ProductoInexistente0sdfsfw");
 
             CapturarEvidencia("BusquedaSinResultados");
 
