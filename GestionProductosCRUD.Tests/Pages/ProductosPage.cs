@@ -154,6 +154,88 @@ namespace GestionProductosCRUD.Tests.Pages
                 ConfirmarEliminacion();
             }
         }
+        
+        public void AbrirDetallePorNombre(string nombre)
+        {
+            var xpath = $"//table//tbody//tr[td[1][normalize-space()='{nombre}']]//a[contains(@class,'btn-info')]";
+            _driver.FindElement(By.XPath(xpath)).Click();
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            wait.Until(d => d.FindElements(By.Id("detalleNombre")).Count > 0);
+        }
+
+        public string ObtenerAlertaError() => ObtenerTextoSiExiste(By.Id("errorAlert"));
+
+        public string ObtenerTextoElemento(string id) => ObtenerTextoSiExiste(By.Id(id));
+
+        public string ObtenerHrefExportarCsv() =>
+            _driver.FindElement(By.Id("btnExportarCsv")).GetAttribute("href") ?? string.Empty;
+
+        public void Filtrar(string? busqueda = null, string? categoria = null, string? orden = null, bool soloCritico = false)
+        {
+            if (busqueda != null) Escribir(By.Id("busqueda"), busqueda);
+
+            if (categoria != null)
+            {
+                var selectCat = new SelectElement(_driver.FindElement(By.Id("filtroCategoria")));
+                selectCat.SelectByValue(categoria);
+            }
+
+            if (orden != null)
+            {
+                var selectOrden = new SelectElement(_driver.FindElement(By.Id("filtroOrden")));
+                selectOrden.SelectByValue(orden);
+            }
+
+            var chk = _driver.FindElement(By.Id("chkSoloCritico"));
+            if (chk.Selected != soloCritico) chk.Click();
+
+            var btn = _driver.FindElement(By.Id("btnFiltrar"));
+            btn.Click();
+
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            wait.Until(d =>
+            {
+                try
+                {
+                    _ = btn.Enabled;
+                    return false;
+                }
+                catch (WebDriverException)
+                {
+                    return true;
+                }
+            });
+            wait.Until(d => d.FindElements(By.Id("formFiltros")).Count > 0);
+        }
+
+        public List<string> ObtenerNombresEnOrden()
+        {
+            var nombres = new List<string>();
+            var celdas = _driver.FindElements(By.CssSelector("table tbody tr td:first-child"));
+            foreach (var celda in celdas)
+            {
+                nombres.Add(celda.Text.Trim());
+            }
+            return nombres;
+        }
+
+        public string ObtenerCategoriaSeleccionada()
+        {
+            var select = new SelectElement(_driver.FindElement(By.Id("filtroCategoria")));
+            return select.SelectedOption.GetAttribute("value") ?? string.Empty;
+        }
+
+        public string ObtenerOrdenSeleccionado()
+        {
+            var select = new SelectElement(_driver.FindElement(By.Id("filtroOrden")));
+            return select.SelectedOption.GetAttribute("value") ?? string.Empty;
+        }
+
+        public string ObtenerBadgeStockPorNombre(string nombre)
+        {
+            var xpath = $"//table//tbody//tr[td[1][normalize-space()='{nombre}']]//span[contains(@class,'estado-stock')]";
+            return ObtenerTextoSiExiste(By.XPath(xpath));
+        }
 
         private void EsperarCargaCompleta()
         {

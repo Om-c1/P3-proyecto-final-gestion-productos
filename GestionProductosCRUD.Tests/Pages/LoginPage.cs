@@ -35,6 +35,16 @@ namespace GestionProductosCRUD.Tests.Pages
         public string ObtenerErrorGeneral() => ObtenerTextoSiExiste(ErrorResumen);
         public string ObtenerErrorUsuario() => ObtenerTextoSiExiste(ErrorUsuario);
         public string ObtenerErrorContrasena() => ObtenerTextoSiExiste(ErrorContrasena);
+        public string ObtenerAlertaSalida() => ObtenerTextoSiExiste(By.Id("logoutAlert"));
+
+        public bool BotonLogoutVisible() => _driver.FindElements(By.Id("btnLogout")).Count > 0;
+
+        public void CerrarSesion()
+        {
+            _driver.FindElement(By.Id("btnLogout")).Click();
+            var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(10));
+            wait.Until(d => d.Url.Contains("/Account/Login", StringComparison.OrdinalIgnoreCase));
+        }
 
        private void EsperarRecarga(IWebElement elementoAnterior)
         {
