@@ -66,9 +66,9 @@ namespace GestionProductosCRUD.Tests.Tests
             }
             finally
             {
-                productos.CrearProducto("Laptop Dell Inspiron", "Tecnología", "45000", "10");
-                productos.CrearProducto("Mouse Inalámbrico Logitech", "Accesorios", "1500", "35");
-                productos.CrearProducto("Monitor Samsung 24 pulgadas", "Tecnología", "12500", "8");
+                productos.CrearProducto("Laptop Dell Inspiron", "Tecnología", "42500", "8");
+                productos.CrearProducto("Mouse Inalámbrico Logitech", "Accesorios", "1450", "25");
+                productos.CrearProducto("Monitor Samsung 24 pulgadas", "Tecnología", "9800", "12");
             }
         }
     }
