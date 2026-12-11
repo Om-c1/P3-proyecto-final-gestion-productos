@@ -14,7 +14,7 @@ Aplicación web de gestión de inventario desarrollada de forma individual para 
 | **Asignatura** | Programación III – Proyecto Final (ITLA) |
 | **Repositorio GitHub** | https://github.com/Om-c1/P3-proyecto-final-gestion-productos |
 | * Scrum em Jira** | https://omstcr.atlassian.net/jira/software/projects/GPP/boards/3/backlog?epics=visible&atlOrigin=eyJpIjoiYTBmNzBmNWJkMWE2NDRiN2EwZjE3OWQ0NTNlYTA2ZWUiLCJwIjoiaiJ9 |
-| **Video Demostrativo (OneDrive ITLA)** | [Pega aquí el enlace de tu video en OneDrive ITLA] |
+| **Video Demostrativo (OneDrive ITLA)** | https://itlaedudo-my.sharepoint.com/:v:/g/personal/20251164_itla_edu_do/IQDARJiYu9zGR77stdgxrUEnAQmQ4pjR0eNLpbJm3g1PzBA?e=RpVVcf&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D |
 | **Reporte HTML Generado** | [`reports/reporte.html`](./reports/reporte.html) |
 | **Capturas Automáticas** | [`screenshots/`](./screenshots/) |
 
